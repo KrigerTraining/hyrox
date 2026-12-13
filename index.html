@@ -144,6 +144,12 @@
     .sec.black h2, .sec.black h3 { color: var(--white); }
     .split { display: grid; grid-template-columns: 4fr 7fr; gap: 64px; align-items: start; }
     .split > h2 { position: sticky; top: 96px; }
+    /* Race photos: four stations in race order, edge to edge on top of the black road band, and one photo under the heading in two sections. */
+    .race-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; background: var(--ink); margin-top: 72px; }
+    .race-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; max-height: 78vh; }
+    .race-photos + .road-band { margin-top: 0; }
+    .side-photo { margin-top: 44px; }
+    .side-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
     .sec.joined { padding-top: 0; }
     .rule { border: 0; height: 1px; background: #C3C8C6; margin-bottom: 88px; }
 
@@ -349,6 +355,8 @@
       .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
     @media (max-width: 900px) {
+      .race-photos { margin-top: 48px; }
+      .side-photo { margin-top: 24px; max-width: 480px; }
       :root { --gut: 16px; }
       body { font-size: 17px; }
       .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--white); flex-direction: column; align-items: flex-start; padding: 20px 16px 24px; gap: 16px; border-bottom: 1px solid var(--steel-2); }
@@ -422,6 +430,7 @@
       .final p { font-size: 18px; }
     }
     @media (max-width: 600px) {
+      .race-photos { grid-template-columns: repeat(2, 1fr); }
       .brand b { font-size: 20px; }
       .gets { grid-template-columns: 1fr; }
       .strip { grid-template-columns: 1fr 1fr; }
@@ -466,6 +475,13 @@
             <p class="hero-note">No commitment, and you can cancel anytime. Already a member? You find the block in FITR from December 14.</p>
           </div>
         </div>
+      </div>
+
+      <div class="race-photos">
+        <img src="img/race/sled-push-800.jpg" srcset="img/race/sled-push-480.jpg 480w, img/race/sled-push-800.jpg 800w, img/race/sled-push-1200.jpg 1200w" sizes="(max-width: 600px) 50vw, 25vw" width="800" height="1000" alt="Sled Push at a HYROX race" loading="lazy" decoding="async">
+        <img src="img/race/sled-pull-800.jpg" srcset="img/race/sled-pull-480.jpg 480w, img/race/sled-pull-800.jpg 800w, img/race/sled-pull-1200.jpg 1200w" sizes="(max-width: 600px) 50vw, 25vw" width="800" height="1000" alt="Sled Pull at a HYROX race, with the crowd right behind the lane" loading="lazy" decoding="async">
+        <img src="img/race/lunges-800.jpg" srcset="img/race/lunges-480.jpg 480w, img/race/lunges-800.jpg 800w, img/race/lunges-1200.jpg 1200w" sizes="(max-width: 600px) 50vw, 25vw" width="800" height="1000" alt="Sandbag Lunges at a HYROX race" loading="lazy" decoding="async">
+        <img src="img/race/wall-balls-800.jpg" srcset="img/race/wall-balls-480.jpg 480w, img/race/wall-balls-800.jpg 800w, img/race/wall-balls-1200.jpg 1200w" sizes="(max-width: 600px) 50vw, 25vw" width="800" height="1000" alt="The last Wall Balls before the finish line" loading="lazy" decoding="async">
       </div>
 
       <div class="road-band">
@@ -743,7 +759,10 @@
 
     <section class="sec steel" id="block">
       <div class="wrap split">
-        <h2>What's the goal for this block?</h2>
+        <div class="side">
+          <h2>What's the goal for this block?</h2>
+          <figure class="side-photo"><img src="img/race/row-900.jpg" srcset="img/race/row-600.jpg 600w, img/race/row-900.jpg 900w, img/race/row-1200.jpg 1200w" sizes="(max-width: 900px) min(100vw, 480px), 400px" width="900" height="1200" alt="Rowing at a HYROX race" loading="lazy" decoding="async"></figure>
+        </div>
         <div>
           <p>In every block that we do the goal is to gradually build our aerobic capacity and get better at running. Because of this it's easy to keep the same system block after block, which for some might be very effective. For others this might become a little redundant and slightly boring, or the body just gets used to the same stimuli.</p>
           <p>Because of this, and since we have some time until the next race, we are using this block to add a little more variation to the week. You will notice it in several places. The threshold runs on Monday change format from week to week, the squats on Wednesday alternate between Box Squats with jumps and Paused Back Squats, and on Saturday we alternate between HYROX Intervals and a HYROX Mash Up. Then in the block closer to the race we will again have a little less variation from day to day.</p>
@@ -931,7 +950,10 @@
 
     <section class="sec black final" id="final">
       <div class="wrap split">
-        <h2>Final words</h2>
+        <div class="side">
+          <h2>Final words</h2>
+          <figure class="side-photo"><img src="img/race/finish-900.jpg" srcset="img/race/finish-600.jpg 600w, img/race/finish-900.jpg 900w, img/race/finish-1200.jpg 1200w" sizes="(max-width: 900px) min(100vw, 480px), 400px" width="900" height="1200" alt="Two athletes at the finish of HYROX Gdansk with the time 0:58:32 on the screen behind them" loading="lazy" decoding="async"></figure>
+        </div>
         <div>
           <p>We really look forward to attacking this block together with you, whether you are building for Copenhagen or for the summer. If you have any questions about the block, or want help to fit the program to another race, send us a message in the FITR chat and we are happy to help.</p>
           <a class="btn light" href="https://kriger.fitr.training/p/krigerhyrox" target="_blank" rel="noopener">Start your 7 day free trial</a>
